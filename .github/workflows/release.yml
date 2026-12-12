@@ -9,23 +9,29 @@ jobs:
   publish:
     runs-on: ubuntu-latest
 
+    # id-token: write lets npm trusted publishing (OIDC) authenticate this
+    # workflow: no npm token is stored or used.
     permissions:
       contents: read
       id-token: write
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: 20
+          node-version: 24
           cache: pnpm
           registry-url: https://registry.npmjs.org
+
+      # Trusted publishing needs npm 11.5.1 or later.
+      - name: Upgrade npm
+        run: npm install -g npm@latest && npm --version
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -41,7 +47,9 @@ jobs:
           VERSION="${GITHUB_REF#refs/tags/v}"
           pnpm version "$VERSION" --no-git-tag-version --allow-same-version
 
+      # npm publishes with the workflow's OIDC identity (trusted publisher
+      # configured on npmjs.com for this repository and release.yml) and
+      # attaches provenance. No NODE_AUTH_TOKEN: with a token set, npm would
+      # use it instead.
       - name: Publish to npm
-        run: pnpm publish --access public --no-git-checks --provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public --provenance
