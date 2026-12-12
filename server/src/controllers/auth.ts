@@ -160,15 +160,21 @@ export default ({ strapi }: { strapi: Core.Strapi }) => ({
       accessToken = result.accessToken;
       claims = result.claims;
 
+      if (claims.email_verified === false) {
+        const err = new Error('[oidc-sso] id_token email_verified is false');
+        (err as Error & { code: string }).code = 'EMAIL_NOT_VERIFIED';
+        throw err;
+      }
+
       if (cfg.useUserinfo && accessToken) {
         const ui = await oidc.userinfo(accessToken);
-        // The userinfo response must describe the same subject as the id_token,
-        // otherwise a mismatched response could overwrite the identity claims.
-        if (
-          typeof ui.sub !== 'string' ||
-          typeof claims.sub !== 'string' ||
-          ui.sub !== claims.sub
-        ) {
+        if (typeof claims.sub !== 'string') {
+          throw new Error('[oidc-sso] id_token missing sub claim');
+        }
+        if (typeof ui.sub !== 'string') {
+          throw new Error('[oidc-sso] userinfo response missing sub claim');
+        }
+        if (ui.sub !== claims.sub) {
           throw new Error('[oidc-sso] userinfo sub does not match id_token sub');
         }
         claims = mergeClaims(claims, ui);

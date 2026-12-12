@@ -54,7 +54,7 @@ export type PluginConfig = {
   /** Allow-list of tenant ids (`tid`) accepted in multi-tenant setups. Empty = allow all. */
   allowedTenantIds?: string[];
   /** Force the `Secure` flag on cookies, overriding the request's scheme detection. */
-  secureCookies?: boolean;
+  secureCookies?: true;
   buttonLabel: string;
   buttonIcon?: string;
   buttonStyle?: ButtonStyle;

@@ -174,8 +174,9 @@ export default ({ strapi }: { strapi: Core.Strapi }): OidcClientService => {
         }
         const allowedTenants = cfg.allowedTenantIds ?? [];
         if (allowedTenants.length > 0 && !allowedTenants.includes(unverified.tid)) {
+          const safeTid = String(unverified.tid).replace(/[^\x20-\x7E]/g, '?');
           throw new Error(
-            `[oidc-sso] tenant "${unverified.tid}" is not in the allowedTenantIds allow-list`
+            `[oidc-sso] tenant "${safeTid}" is not in the allowedTenantIds allow-list`
           );
         }
         expectedIssuer = (issuerTemplate as string).replace(

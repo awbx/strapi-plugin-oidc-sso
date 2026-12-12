@@ -32,7 +32,7 @@ const configSchema = z
     useUserinfo: z.boolean(),
     requireEmailVerified: z.boolean().optional(),
     allowedTenantIds: z.array(z.string()).optional(),
-    secureCookies: z.boolean().optional(),
+    secureCookies: z.literal(true).optional(),
     buttonLabel: z.string().min(1),
     buttonIcon: z.string().optional(),
     buttonStyle: z
