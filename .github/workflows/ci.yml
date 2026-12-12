@@ -32,6 +32,9 @@ jobs:
       - name: Type check
         run: pnpm exec tsc --noEmit -p .
 
+      - name: Test
+        run: pnpm test
+
       - name: Build (SDK)
         run: pnpm build
 
