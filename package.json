@@ -1,6 +1,6 @@
 {
   "name": "strapi-plugin-oidc-sso",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Generic OIDC SSO for the Strapi v5 admin panel.",
   "keywords": [
     "strapi",
