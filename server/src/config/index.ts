@@ -76,7 +76,7 @@ export default {
   validator(config: unknown): asserts config is PluginConfig {
     const parsed = configSchema.safeParse(config);
     if (!parsed.success) {
-      const messages = parsed.error.errors
+      const messages = parsed.error.issues
         .map((e) => `  - ${e.path.join('.') || '<root>'}: ${e.message}`)
         .join('\n');
       throw new Error(
