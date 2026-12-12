@@ -11,7 +11,7 @@ const mockCookiesSet = vi.fn();
 
 const baseConfig = {
   autoCreateUsers: false,
-  defaultRoles: [],
+  defaultRoles: [] as string[],
   requireEmailVerified: false,
   secureCookies: undefined,
 };
